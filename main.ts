@@ -3,7 +3,7 @@
 // Copies POST.json (and video.mp4 when present) from the bot directory
 // into the output directory. Node standard library only; no network,
 // no environment secrets, fully deterministic: two runs write the same bytes.
-import { copyFileSync, existsSync, mkdirSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -21,6 +21,19 @@ mkdirSync(outDir, { recursive: true });
 const postJson = join(botDir, "POST.json");
 if (!existsSync(postJson)) {
   throw new Error(`POST.json not found in ${botDir}`);
+}
+// Fail loudly on a malformed POST.json instead of copying garbage the
+// gate would reject: it must parse as a JSON object with a string url.
+// The <handle>/<id> placeholder passes this check until the real post
+// goes up and phase 2 writes its address in.
+let post;
+try {
+  post = JSON.parse(readFileSync(postJson, "utf8"));
+} catch {
+  throw new Error(`POST.json in ${botDir} is not valid JSON`);
+}
+if (!post || typeof post !== "object" || Array.isArray(post) || typeof post.url !== "string") {
+  throw new Error(`POST.json in ${botDir} must be an object with a string "url"`);
 }
 copyFileSync(postJson, join(outDir, "POST.json"));
 

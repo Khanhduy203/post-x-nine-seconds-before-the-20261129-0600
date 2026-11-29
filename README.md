@@ -16,6 +16,13 @@ frames generated in-session — animated countdown, landing entry cards, a
 settling leaderboard, and the official make.fun referral end card laid over
 the last 2.5 seconds with the referral code typed into its field.
 
+Verified by an independent frame-by-frame check: 24.0 s, 1920x1080,
+H.264 + AAC with a real audio track; the countdown runs 10 to 0 while five
+fictional entries land; the board settles in score order (401, 377, 355, 312,
+288) under a LOCKED stamp; the last entry is named plainly as a 24-second
+video posted 9 seconds before the lock, with $100 at stake for the top 50;
+the referral end card closes the video with code `5fadr1xa` legible.
+
 ## The post
 
 The video is posted on X as a native video from a public account, with the
